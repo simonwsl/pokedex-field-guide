@@ -15,6 +15,10 @@ import TeamSlot from "../components/TeamSlot.jsx";
 
 import PokemonPicker from "../components/PokemonPicker.jsx";
 
+// Team analysis
+import TeamAnalysis from "../components/TeamAnalysis.jsx";
+import { pokemonTypes } from "../utils/pokemonApi.js";
+
 export default function TeamPage() {
 
     const {
@@ -133,9 +137,15 @@ export default function TeamPage() {
             {/* Pokemon picker */}
             <PokemonPicker />
 
+            {/* Team analysis */}
+            <TeamAnalysis members={members.filter(pokemon => teamIds.includes(pokemon.id))} 
+                          teamCount={teamCount} 
+                          loading={loading || teamIds.some(id => !members.some(pokemon => pokemon.id == id))} />
+
         </section>
     );
 
 }
 
 // 6 slots layout 
+// 
