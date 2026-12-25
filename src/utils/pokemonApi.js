@@ -110,3 +110,56 @@ export async function fetchPokemonDetails(id, signal) {
         baseStatTotal: stats.reduce((total, stat) => total + stat.value, 0)
     };
 }
+
+// Session 49 - Fetching API data
+
+export async function fetchPokemonProfile(id, signal) {
+
+    const pokemon = await fetchPokemonDetails(id, signal);
+
+    const response = await fetch(`${API_URL}/pokemon-species/${id}`, { signal });
+
+    if (!response.ok) {
+        throw new Error("Could not load Pokemon species.");
+    }
+
+    const species = await response.json();
+
+    const description = species.flavor_text_entries.find(entry => entry.language.name === "en");
+
+    let evolutionChain = null;
+
+    if (species.evolution_chain) {
+
+        const evolutionResponse = await fetch(species.evolution_chain.url, { signal });
+
+        if (!evolutionResponse.ok) {
+            throw new Error("Could not load evolution chain.");
+        }
+
+        const evolution = await evolutionResponse.json();
+
+        evolutionChain = evolution.chain;
+    }
+
+    return {
+        ...pokemon,
+
+        description: description ? description.flavor_text.replace(/\s+/g, " ") : "No description available.",
+
+        habitat: species.habitat?.name || "Unknown",
+
+        eggGroups: species.egg_groups.map(group => group.name),
+
+        growthRate: species.growth_rate?.name || "Unknown",
+
+        captureRate: species.capture_rate,
+
+        baseHappiness: species.base_happiness,
+
+        evolutionChain: evolutionChain
+    };
+}
+
+// fetchPokemonDetails() - responsible for basic info and stats
+// fetchPokemonProfile() - retrieve additional species and evolution info
