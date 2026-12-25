@@ -5,7 +5,11 @@
 
 import { NavLink } from "react-router"; // provide active navigation state automatically
 
+import { useTeamContext } from "../context/TeamContext.jsx";
+
 export default function Header() {
+
+    const { teamCount } = useTeamContext();
 
     const linkStyle = ({ isActive }) => `inline-block border-2 border-green-900 text-green-900 px-3 py-2 ${isActive ? "bg-amber-300 font-bold underline" : "bg-amber-100 hover:bg-amber-200"}`;
 
@@ -29,7 +33,7 @@ export default function Header() {
                     </NavLink>
 
                     <NavLink to="/team" className={linkStyle}>
-                        Team Builder (0/6)
+                        Team Builder ({teamCount}/6)
                     </NavLink>
 
                     <NavLink to="/compare" className={linkStyle}>

@@ -18,12 +18,24 @@ import TypeMatchup from "../components/TypeMatchup.jsx";
 
 import EvolutionChain from "../components/EvolutionChain.jsx";
 
+// Shared team state
+import { useTeamContext } from "../context/TeamContext.jsx";
+
 
 export default function PokemonPage() {
 
     const { id } = useParams();
 
     const pokemonId = Number(id);
+
+    // Team selection
+    const {
+        isInTeam,
+        isFull,
+        toggleMember
+    } = useTeamContext();
+
+    const selected = isInTeam(pokemonId);
 
     const validId = /^\d+$/.test(id) && Number.isInteger(pokemonId) && pokemonId >= 1 && pokemonId <= 1025;
 
@@ -279,6 +291,20 @@ return (
                         {pokemon.abilities.join(", ")}
 
                     </p>
+
+                    {/* Team selection button */}
+                    {/* disabled={isFull && !selected} prevents a 7th Pokemon from joining while still allowing existing team members to be removed */}
+                    <button type="button" onClick={() => toggleMember(pokemon.id)} disabled={isFull && !selected} className={`w-full border-2 border-green-900 px-4 py-3 font-bold ${selected ? "bg-red-200 hover:bg-red-300" : "bg-amber-300 hover:bg-amber-400"} disabled:opacity-50 disabled:cursor-not-allowed`}>
+                        {selected ? "Remove from Team" : "Add to Team"}
+                    </button>
+
+                    {isFull && !selected && (
+
+                        <p className="text-sm">
+                            Your team is full
+                            Remove a Pokemon before adding another.
+                        </p>
+                    )}
 
                 </div>
 

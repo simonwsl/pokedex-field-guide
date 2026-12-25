@@ -5,9 +5,13 @@
 // Session 51 - Detail page links
 
 import { useState, useEffect } from "react";
+
 import { Link } from "react-router";
 
 import { fetchPokemonDetails } from "../utils/pokemonApi.js";
+
+// Shared team state
+import { useTeamContext } from "../context/TeamContext.jsx";
 
 const typeColors = {
 
@@ -33,6 +37,14 @@ const typeColors = {
 };
 
 export default function PokemonCard({ pokemon, view }) {
+
+    const {
+        isInTeam,
+        isFull,
+        toggleMember
+    } = useTeamContext();
+
+    const selected = isInTeam(pokemon.id);
 
     const [total, setTotal] = useState(pokemon.baseStatTotal ?? null);
 
@@ -124,8 +136,20 @@ export default function PokemonCard({ pokemon, view }) {
 
             {/* Details button */}
             <Link to={`/pokemon/${pokemon.id}`} aria-label={`View details for ${pokemon.name}`} className="block border-2 border-green-900 bg-blue-200 px-3 py-2 text-center font-bold hover:bg-blue-300">
-                    Details
+                    View Details
             </Link>
+
+            {/* Add or remove team member */}
+            <button type="button" onClick={() => toggleMember(pokemon.id)} disabled={isFull && !selected} aria-label={selected ? `Remove ${pokemon.name} from team` : `Add ${pokemon.name} to team`} className={`w-full border-2 border-green-900 px-3 py-2 font-bold ${selected ? "bg-red-200 hover:bg-red-300" : "bg-amber-300 hover:bg-amber-400"} disabled:opacity-50 disabled:cursor-not-allowed`}>
+                {selected ? "Remove" : "Add to Team"}
+            </button>
+
+            {isFull && !selected && (
+
+                <p className="text-xs text-center">
+                    Team full (6/6)
+                </p>
+            )}
 
         </article>
     );
