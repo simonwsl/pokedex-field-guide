@@ -3,12 +3,55 @@
 // Session 44 - Tailwind CSS
 // Session 51 - Shared layout and routing
 
-import { Outlet } from "react-router";
+import useTheme from "./hooks/useTheme.js";
+
+import { Outlet, useLocation } from "react-router";
+
+import { useEffect } from "react";
 
 import Header from "./components/Header.jsx";
+
 import Footer from "./components/Footer.jsx";
 
 export default function App() {
+
+  // Shared theme
+  const { theme, toggleTheme } = useTheme();
+
+  /* Accessible page titles */
+  const location = useLocation();
+
+  useEffect(() => {
+
+    const path = location.pathname;
+
+    let title = "Page Not Found";
+
+    if (path === "/") {
+
+      title = "Field Guide";
+
+    } else if (path.startsWith("/pokemon/")) {
+
+      title = "Pokemon Details";
+
+    } else if (path === "/team") {
+
+      title = "Team Builder";
+
+    } else if (path === "/compare") {
+
+      title = "Compare Pokemon";
+
+    } else if (path === "/quiz") {
+
+      title = "Pokemon Quiz";
+
+    }
+
+    document.title = `${title} | Pokedex Field Guide`;
+  
+  }, [location.pathname]);
 
   return (
     <div className="min-h-screen bg-lime-200
@@ -22,7 +65,7 @@ export default function App() {
         Skip to content
       </a>
 
-      <Header />
+      <Header theme={theme} toggleTheme={toggleTheme} />
 
       <main id="main-content" tabIndex={-1} className="container mx-auto p-4 flex-1">
         <Outlet />

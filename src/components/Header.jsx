@@ -7,7 +7,7 @@ import { NavLink } from "react-router"; // provide active navigation state autom
 
 import { useTeamContext } from "../context/TeamContext.jsx";
 
-export default function Header() {
+export default function Header({ theme, toggleTheme }) {
 
     const { teamCount } = useTeamContext();
 
@@ -25,6 +25,11 @@ export default function Header() {
                 <p className="text-sm">
                     Discover, compare and build your Pokemon team.
                 </p>
+
+                {/* Theme toggle */}
+                <button type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="border-2 border-green-900 bg-amber-300 hover:bg-amber-400 text-green-900 px-3 py-2 font-bold">
+                    {theme === "dark" ? "☀ Light mode" : "☾ Dark mode"}
+                </button>
 
                 <nav aria-label="Main navigation" className="flex flex-wrap gap-2 text-green-900">
 

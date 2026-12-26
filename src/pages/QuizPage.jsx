@@ -180,7 +180,11 @@ export default function QuizPage() {
                         </h2>
 
                         {/* Pokemon silhouette */}
-                        <img src={question.pokemon.image} alt={answered ? question.pokemon.name : "Mystery Pokemon silhouette"} className={`w-48 h-48 object-contain mx-auto ${answered ? "" : "brightness-0"}`} />
+                        <div className="bg-white border-2 border-green-900 p-3">
+
+                            <img src={question.pokemon.image} alt={answered ? question.pokemon.name : "Mystery Pokemon silhouette"} className={`w-48 h-48 object-contain mx-auto ${answered ? "" : "brightness-0"}`} />
+
+                        </div>
 
                         {/* Four answer choices */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
