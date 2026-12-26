@@ -298,6 +298,11 @@ return (
                         {selected ? "Remove from Team" : "Add to Team"}
                     </button>
 
+                    {/* Compare Pokemon */}
+                    <Link to={`/compare?first=${pokemon.id}&second=${pokemon.id === 7 ? 4 : 7}`} className="block border-2 border-green-900 bg-blue-200 hover:bg-blue-300 px-4 py-3 text-center font-bold">
+                        Compare Pokemon
+                    </Link>
+
                     {isFull && !selected && (
 
                         <p className="text-sm">
