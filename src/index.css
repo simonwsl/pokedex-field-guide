@@ -48,11 +48,13 @@ html.dark {
 .dark .bg-stone-300,
 .dark .bg-orange-300,
 .dark .bg-blue-300,
+.dark .bg-yellow-200,
 .dark .bg-yellow-300,
 .dark .bg-green-300,
 .dark .bg-cyan-200,
 .dark .bg-red-300,
 .dark .bg-purple-300,
+.dark .bg-amber-200,
 .dark .bg-amber-400,
 .dark .bg-sky-200,
 .dark .bg-pink-300,
@@ -127,3 +129,7 @@ select {
     color: #e4efcf;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23e4efcf' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
+
+
+
+
