@@ -36,7 +36,7 @@ export async function fetchPokemonList(signal) {
     const data = await response.json();
 
 
-    // Retrieve Pokemon belonging ro each type
+    // Retrieve Pokemon belonging to each type
 
     const typeResults = await Promise.all(
 
@@ -72,7 +72,10 @@ export async function fetchPokemonList(signal) {
             name: pokemon.name,
             types: types,
 
-            image: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`};
+            image: id <= 25 
+            ? `/pokemon/${id}.png` 
+            : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`
+        };
 
     });
 }
@@ -96,7 +99,10 @@ export async function fetchPokemonDetails(id, signal) {
         id: pokemon.id,
         name: pokemon.name,
 
-        image: pokemon.sprites.other["official-artwork"].front_default,
+        // Use bundled artwork for the first 25 Pokemon
+        image: pokemon.id <= 25 
+            ? `/pokemon/${pokemon.id}.png`
+            : pokemon.sprites.other["official-artwork"].front_default,
 
         types: pokemon.types.map(item => item.type.name),
 
