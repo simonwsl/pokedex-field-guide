@@ -5,7 +5,7 @@
 
 import { useState, useEffect } from "react";
 
-import { fetchPokemonDetails, pokemonTypes } from "../utils/pokemonApi.js";
+import { fetchPokemonDetails } from "../utils/pokemonApi.js";
 
 import classroomPokemon from "../classroom-pokemon.json";
 

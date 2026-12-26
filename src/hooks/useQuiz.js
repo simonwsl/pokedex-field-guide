@@ -3,7 +3,7 @@
 // Session 49 - LocalStorage
 // Session 50 - Custom hooks
 
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useEffect } from "react";
 
 import generateQuiz, { TOTAL_ROUNDS } from "../utils/generateQuiz.js";
 

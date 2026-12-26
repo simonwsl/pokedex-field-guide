@@ -17,7 +17,7 @@ import PokemonPicker from "../components/PokemonPicker.jsx";
 
 // Team analysis
 import TeamAnalysis from "../components/TeamAnalysis.jsx";
-import { pokemonTypes } from "../utils/pokemonApi.js";
+
 
 export default function TeamPage() {
 

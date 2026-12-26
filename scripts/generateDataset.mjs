@@ -3,10 +3,7 @@
 // Session 52 - Data preparation
 
 import { mkdir, writeFile } from "node:fs/promises";
-import { platform } from "node:os";
-import { sep } from "node:path";
-import { stringify } from "node:querystring";
-import { types } from "node:util";
+
 
 const API_URL = "https://pokeapi.co/api/v2";
 const SAMPLE_SIZE = 25;
